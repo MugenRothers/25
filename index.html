@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Lock</title>
+  <style>
+    .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  height: 120px;
+}
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('https://png.pngtree.com/png-vector/20220812/ourmid/pngtree-valentine-love-heart-background-with-light-pink-png-image_6111208.png') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .heart {
+      position: fixed;
+      width: 35px;
+      height: 35px;
+      background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center center;
+      background-size: contain;
+      animation: fall linear infinite;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100px); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    .container.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 3;
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+      filter: grayscale(100%);
+    }
+
+    .unlock-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(204, 120, 120, 0.8);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .footer {
+      padding: 10px;
+      font-size: 13px;
+      color: gray;
+    }
+
+    .answer-btn {
+      background-color: #d99a9a;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .card.wrong.no-padding {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .wrong-title {
+      padding: 16px;
+      margin: 0;
+      text-align: center;
+    }
+
+    .img-full {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .right .highlight {
+      background-color: #efb8b8;
+      padding: 0 4px;
+    }
+
+    .quote-box {
+      background-color: #f1f1f1;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .star-footer {
+      font-size: 30px;
+      margin-top: 15px;
+      color: #5e2e2e;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .img-round {
+      border-radius: 100%;
+      width: 50px;
+      height: 50px;
+    }
+
+    .gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.gallery-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 0 8px #ffc2d1;
+  transition: transform 0.3s ease;
+}
+
+.gallery-img:hover {
+  transform: scale(1.1);
+}
+
+    .quote-btn {
+      background-color: #d99a9a;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      margin-top: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Efek Hati Jatuh -->
+  <script>
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (2 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- Halaman 1: Unlock -->
+  <div class="container active" id="unlock-page">
+    <div class="card">
+      <img src="loveku.jpeg" alt="img">
+      <div class="unlock-btn" onclick="changePage('unlock-page', 'quiz-page')">TAP HERE</div>
+      <div class="footer"> </div>
+    </div>
+  </div>
+
+  <!-- Halaman 2: Quiz -->
+  <div class="container" id="quiz-page">
+    <div class="card">
+      <h3>Kita main tebak tebakan dulu ya</h3>
+      <img src="mkhc.jpeg" alt="img">
+      <h3>Tanggal berapa kita jadian?</h3>
+      <div>
+                <button class="answer-btn" onclick="changePage('quiz-page', 'right-page')">25 Juli</button>
+        <button class="answer-btn" onclick="changePage('quiz-page', 'wrong-page')">25 Mei</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Halaman 3: Wrong -->
+  <div class="container" id="wrong-page">
+    <div class="card wrong no-padding">
+      <h3 class="wrong-title">Tuh kan kamu lupa, gak sayang lagi sama aku</h3>
+      <img src="mkmajok.jpeg" alt="wrong" class="img-full"/>
+      <button class="answer-btn" onclick="changePage('wrong-page', 'unlock-page')">Back</button>
+    </div>
+  </div>
+
+  <!-- Halaman 4: Right -->
+<div class="container" id="right-page">
+  <div class="card right text-center">
+<h3><strong>To the soul that feels like home,</strong><br>Cale.</h3>
+    <img src="122.jpeg" style="width:100%; border-radius:10px;" />
+    <div class="quote-box">
+      Thank you for being a part of my life, Cale. Things are not always easy, but you have a way of making everything feel a little lighter.
+      I never feel like I have to be anyone else when I am with you. Just being myself is enough, and that means more than I can say.<br><br>
+      I never thought I would meet someone who fits into my world so naturally. Being around you brings a kind of peace I did not know I was missing.
+      <span class="highlight">I love you not because of the big moments, but because of the little things only you have, Cale.</span><br><br>
+      Thank you for being here, for staying, for making space for me in your life. I love you in the simplest way, and maybe that is what makes it feel so real.
+    </div>
+    <button class="answer-btn" onclick="changePage('right-page', 'unlock-page')">Back</button>
+    <div class="star-footer"> </div>
+  </div>
+</div>
+
+  <!-- Script Transisi Halaman -->
+  <script>
+    function changePage(fromId, toId) {
+      const from = document.getElementById(fromId);
+      const to = document.getElementById(toId);
+
+      from.classList.remove('active');
+      setTimeout(() => {
+        to.classList.add('active');
+      }, 50);
+    }
+  </script>
+
+</body>
+</html> 
